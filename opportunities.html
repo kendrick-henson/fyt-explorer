@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css?v=15">
 <style>
 body{background:#faf8f4}.op-main{padding:58px 0 95px}.op-main h1{font-size:clamp(35px,5vw,60px);margin:10px 0}.op-lead{max-width:740px;color:#5b5763}
-.op-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:12px;padding:20px;border:1px solid #e6dfeb;border-radius:16px;background:white;margin:28px 0}
+.op-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;padding:20px;border:1px solid #e6dfeb;border-radius:16px;background:white;margin:28px 0}
 .op-filters label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#333333}
 .op-filters input,.op-filters select{font:inherit;font-weight:normal;width:100%;padding:12px;border:1px solid #ccc5d7;border-radius:8px;min-height:45px;background:white}
 .fyt-search-anchor{position:relative;min-width:0}
@@ -97,7 +97,7 @@ body{background:#faf8f4}.op-main{padding:58px 0 95px}.op-main h1{font-size:clamp
 <body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html" aria-label="Find Your Thing home"><img src="BRYC Logo-Punched.png" alt="BRYC logo"><span>FIND YOUR THING</span></a>
-<nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="opportunities.html" aria-current="page">All Opportunities</a><a class="nav-link" href="index.html#career-communities">Career Communities</a><a class="nav-link" href="https://thebryc.org/brycdown" target="_blank" rel="noopener noreferrer">BRYCdown</a></nav>
+<nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="opportunities.html" aria-current="page">All Opportunities</a><a class="nav-link" href="index.html#career-communities">Career Communities</a><a class="nav-link" href="index.html#opportunity-types">Opportunity Types</a><a class="nav-link" href="https://thebryc.org/brycdown" target="_blank" rel="noopener noreferrer">BRYCdown</a></nav>
 </div></header>
 <main class="op-main container">
 <p class="eyebrow">YOUR INTERESTS. YOUR FUTURE.</p><h1>Explore opportunities.</h1>
@@ -105,6 +105,7 @@ body{background:#faf8f4}.op-main{padding:58px 0 95px}.op-main h1{font-size:clamp
 <div class="op-filters">
 <label for="q">Search<input id="q" type="search" placeholder="Try nursing, art, robotics…"></label>
 <label for="community">Career Community<select id="community"><option value="">All communities</option><option>Arts</option><option>Business</option><option>Education</option><option>Engineering</option><option>Health</option><option>Law</option><option>General Exploration</option></select></label>
+<label for="type">Opportunity Type<select id="type"><option value="">All types</option><option value="Scholarship">Scholarships</option><option value="Internship">Internships</option><option value="Summer Program">Summer Programs</option><option value="Competition">Competitions</option><option value="Volunteer / Service">Volunteering</option><option value="Career Exploration">Career Exploration</option><option value="Academic / College Prep">Academic / College Prep</option><option value="College Visit / Fly-In">College Visits / Fly-Ins</option><option value="Workshop / Event">Workshops / Events</option><option value="Mentorship">Mentorship</option><option value="Shadowing">Shadowing</option><option value="Club / Ongoing Program">Clubs / Ongoing Programs</option><option value="Leadership / Civic">Leadership / Civic</option><option value="Other">Other</option></select></label>
 <label for="grade">Your grade<select id="grade"><option value="">Any grade</option><option value="8">8th</option><option value="9">9th</option><option value="10">10th</option><option value="11">11th</option><option value="12">12th</option></select></label>
 </div>
 <div class="op-count"><span id="count" aria-live="polite">Loading opportunities…</span><button id="reset" type="button">Clear filters</button></div>
@@ -136,7 +137,7 @@ body{background:#faf8f4}.op-main{padding:58px 0 95px}.op-main h1{font-size:clamp
 <div id="error" class="op-notice" hidden><h2>Opportunities aren't available yet</h2><p id="error-detail">Please check back soon.</p><a class="op-home" href="index.html">Return to Career Communities</a></div>
 </main>
 <footer><div class="container">BRYC | Find Your Thing<br><small>Opportunity details may change. Always check the organizer's website before applying.</small></div></footer>
-<script src="opportunities-snapshot.js?v=20261125-leda"></script>
+<script src="opportunities-snapshot.js?v=20261210-types"></script>
 <script src="fyt-search.js?v=status-order-2"></script>
 <script src="fyt-config.js?v=interest-live-20261116"></script>
 <script>
@@ -145,6 +146,8 @@ body{background:#faf8f4}.op-main{padding:58px 0 95px}.op-main h1{font-size:clamp
 const byId=id=>document.getElementById(id),approved=['Arts','Business','Education','Engineering','Health','Law','General Exploration'];
 const params=new URLSearchParams(location.search),fromUrl=params.get('community');
 if(approved.includes(fromUrl))byId('community').value=fromUrl;
+const incomingType=params.get('type');
+if(Array.from(byId('type').options).some(o=>o.value===incomingType))byId('type').value=incomingType;
 const incomingQuery=params.get('q');
 if(incomingQuery)byId('q').value=incomingQuery.slice(0,200);
 let opportunities=null;
@@ -342,11 +345,11 @@ function displayCost(o){
 
 function render(){
 if(!opportunities)return;
-const q=byId('q').value.trim().toLowerCase(),c=byId('community').value,g=byId('grade').value;
+const q=byId('q').value.trim().toLowerCase(),c=byId('community').value,g=byId('grade').value,t=byId('type').value;
 const visible=opportunities.filter(o=>!window.FYTSearch.expired(o));
 const matches=visible.map(o=>({o,relevance:window.FYTSearch.match(o,q)}))
   .filter(x=>(!c||list(x.o.careerCommunities).includes(c))&&
-    (!g||list(x.o.eligibleGrades).includes(g))&&x.relevance.match)
+    (!g||list(x.o.eligibleGrades).includes(g))&&(!t||x.o.type===t)&&x.relevance.match)
   .sort((a,b)=>window.FYTSearch.sort(a.o,b.o)||b.relevance.score-a.relevance.score).map(x=>x.o);
 byId('count').textContent='Showing '+matches.length+' of '+visible.length+' current opportunities';
 const results=byId('results');results.replaceChildren();
@@ -387,9 +390,9 @@ card.append(links);results.append(card);
 }
 }
 function error(message){byId('count').textContent='Feed unavailable';byId('results').replaceChildren();byId('error').hidden=false;byId('error-detail').textContent=message}
-for(const id of ['q','community','grade'])byId(id).addEventListener(id==='q'?'input':'change',render);
+for(const id of ['q','community','type','grade'])byId(id).addEventListener(id==='q'?'input':'change',render);
 const searchAutocomplete=window.FYTSearch.autocomplete(byId('q'),()=>opportunities||[],()=>render());
-byId('reset').addEventListener('click',()=>{for(const id of ['q','community','grade'])byId(id).value='';history.replaceState(null,'',location.pathname);render()});
+byId('reset').addEventListener('click',()=>{for(const id of ['q','community','type','grade'])byId(id).value='';history.replaceState(null,'',location.pathname);render()});
 let received=false;
 window.FYTFeedReceiver=payload=>{
   if(!payload||payload.ok!==true||!Array.isArray(payload.opportunities)){
