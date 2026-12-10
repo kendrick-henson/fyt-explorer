@@ -7,8 +7,10 @@
   <title>Find Your Thing | BRYC</title>
   <link rel="stylesheet" href="style.css?v=15">
 <style>
-    .communities.type-browser{box-sizing:border-box;margin-top:48px;margin-bottom:48px;padding:56px 40px;border:1.5px solid #ddd6ea;border-radius:24px;background:#fcfbfe;box-shadow:0 8px 24px rgba(34,24,60,.05);scroll-margin-top:120px}
-    @media(max-width:650px){.communities.type-browser{width:calc(100% - 32px);margin-top:32px;margin-bottom:32px;padding:32px 18px;border-radius:18px;scroll-margin-top:100px}}
+    .fyt-divider-wrap{padding-top:0;padding-bottom:0;margin-top:24px;margin-bottom:24px}
+    .fyt-section-divider{display:block;width:100%;height:0;margin:0;border:0;border-top:2px solid #b8accb;opacity:1}
+    .communities.type-browser{padding-top:32px;padding-bottom:64px;scroll-margin-top:120px}
+    @media(max-width:650px){.fyt-divider-wrap{margin-top:16px;margin-bottom:16px}.communities.type-browser{padding-top:24px;padding-bottom:40px;scroll-margin-top:100px}}
     .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
     .type-card{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid #e6dfeb;border-radius:16px;text-decoration:none;color:var(--text,#333);background:#fff;transition:box-shadow .2s,transform .2s}
     .type-card:hover,.type-card:focus-visible{box-shadow:0 7px 20px rgba(58,48,136,.15);transform:translateY(-2px)}
@@ -151,6 +153,8 @@
       </div>
       <div class="section-action"><a class="section-action-link" href="opportunities.html">Explore All Opportunities →</a></div>
     </section>
+
+    <div class="container fyt-divider-wrap"><hr class="fyt-section-divider"></div>
 
     <section class="communities container type-browser" id="opportunity-types" aria-labelledby="type-heading">
       <p class="eyebrow">EXPLORE YOUR OPTIONS</p>
