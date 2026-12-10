@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Find Your Thing | BRYC</title>
   <link rel="stylesheet" href="style.css?v=15">
+<style>
+    .type-browser{padding-top:12px;padding-bottom:64px}
+    .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+    .type-card{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid #e6dfeb;border-radius:16px;text-decoration:none;color:var(--text,#333);background:#fff;transition:box-shadow .2s,transform .2s}
+    .type-card:hover,.type-card:focus-visible{box-shadow:0 7px 20px rgba(58,48,136,.15);transform:translateY(-2px)}
+    .type-card:focus-visible{outline:3px solid var(--pink,#b93f80);outline-offset:3px}
+    .type-card h3{margin:0;font-size:1.1rem}.type-card p{margin:0;font-size:.9rem;line-height:1.5}.type-icon{font-size:1.65rem}.type-arrow{font-weight:700;margin-top:auto}
+    @media(max-width:800px){.type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.type-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 
 <body>
@@ -20,6 +29,7 @@
         <a class="nav-link" href="index.html" aria-current="page">Home</a>
         <a class="nav-link" href="opportunities.html">All Opportunities</a>
         <a class="nav-link" href="#career-communities">Career Communities</a>
+        <a class="nav-link" href="#opportunity-types">Opportunity Types</a>
         <a class="nav-link" href="https://thebryc.org/brycdown" target="_blank" rel="noopener noreferrer">BRYCdown</a>
       </nav>
     </div>
@@ -141,6 +151,21 @@
       <div class="section-action"><a class="section-action-link" href="opportunities.html">Explore All Opportunities →</a></div>
     </section>
 
+    <section class="communities container type-browser" id="opportunity-types" aria-labelledby="type-heading">
+      <p class="eyebrow">EXPLORE YOUR OPTIONS</p>
+      <h2 id="type-heading">Browse by Opportunity Type</h2>
+      <p class="section-description">Find experiences that match what you want to do next.</p>
+      <div class="type-grid">
+        <a class="type-card" href="opportunities.html?type=Scholarship"><span class="type-icon" aria-hidden="true">🎓</span><h3>Scholarships</h3><p>Find financial support for college.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+        <a class="type-card" href="opportunities.html?type=Internship"><span class="type-icon" aria-hidden="true">💼</span><h3>Internships</h3><p>Gain real-world work experience.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+        <a class="type-card" href="opportunities.html?type=Summer%20Program"><span class="type-icon" aria-hidden="true">☀️</span><h3>Summer Programs</h3><p>Explore new interests over summer.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+        <a class="type-card" href="opportunities.html?type=Competition"><span class="type-icon" aria-hidden="true">🏆</span><h3>Competitions</h3><p>Challenge yourself and showcase your skills.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+        <a class="type-card" href="opportunities.html?type=Volunteer%20%2F%20Service"><span class="type-icon" aria-hidden="true">🤝</span><h3>Volunteering</h3><p>Give back and build experience.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+        <a class="type-card" href="opportunities.html?type=Career%20Exploration"><span class="type-icon" aria-hidden="true">🧭</span><h3>Career Exploration</h3><p>Discover possible career pathways.</p><span class="type-arrow" aria-hidden="true">Explore →</span></a>
+      </div>
+      <div class="section-action"><a class="section-action-link" href="opportunities.html">Explore All Opportunities →</a></div>
+    </section>
+
     <!-- Real Fellow experiences: original screenshot photo crops only -->
     <section id="spotlights" class="fellow-spotlights" aria-labelledby="spotlights-heading">
       <div class="container spotlight-container">
@@ -220,7 +245,7 @@
   </footer>
 
   <!-- The same public-safe approved-opportunities feed used by the directory. -->
-  <script src="opportunities-snapshot.js?v=20261125-leda"></script>
+  <script src="opportunities-snapshot.js?v=20261210-types"></script>
   <script src="fyt-search.js?v=status-order-2"></script>
   <script src="fyt-config.js"></script>
   <script>
